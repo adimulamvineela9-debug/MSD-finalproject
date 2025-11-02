@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MediBot Assistant - AI-powered medical guidance, emergency response, and health information">
+    <meta name="keywords" content="medical assistant, AI health, emergency response, medicine analysis, health tips">
+    <meta name="author" content="MediBot Team">
+    <title>MediBot - AI Medical Assistant</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PDF Generation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <i class="fas fa-robot logo-icon"></i>
+                <h1 class="logo-text">MediBot</h1>
+            </div>
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+        
+        <div class="nav-menu">
+            <button class="nav-btn active" data-section="home" aria-label="Home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-section="emergency" aria-label="Emergency Response">
+                <i class="fas fa-ambulance"></i>
+                <span>Emergency</span>
+            </button>
+            <button class="nav-btn" data-section="medicine" aria-label="Medicine Analysis">
+                <i class="fas fa-pills"></i>
+                <span>Medicines</span>
+            </button>
+            <button class="nav-btn" data-section="remedies" aria-label="Natural Remedies">
+                <i class="fas fa-leaf"></i>
+                <span>Natural Remedies</span>
+            </button>
+            <button class="nav-btn" data-section="health-tips" aria-label="Health Tips">
+                <i class="fas fa-heart-pulse"></i>
+                <span>Health Tips</span>
+            </button>
+            <button class="nav-btn" data-section="diet" aria-label="Diet Plans">
+                <i class="fas fa-utensils"></i>
+                <span>Diet Plans</span>
+            </button>
+            <button class="nav-btn" data-section="news" aria-label="Health News">
+                <i class="fas fa-newspaper"></i>
+                <span>Health News</span>
+            </button>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="health-tip-widget">
+                <h4><i class="fas fa-lightbulb"></i> Daily Tip</h4>
+                <p id="daily-tip">Loading health tip...</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <i class="fas fa-robot hero-icon"></i>
+                        Welcome to MediBot
+                    </h1>
+                    <p class="hero-subtitle">Your intelligent medical companion for emergency guidance, medication information, and personalized health advice.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" data-section="emergency">
+                            <i class="fas fa-ambulance"></i>
+                            Emergency Help
+                        </button>
+                        <button class="btn btn-secondary" data-section="health-tips">
+                            <i class="fas fa-heart"></i>
+                            Health Tips
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-carousel">
+                        <div class="carousel-slide active">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&h=400&fit=crop" alt="Medical Technology" loading="lazy">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop" alt="Healthcare Professional" loading="lazy">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&h=400&fit=crop" alt="Health and Wellness" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-section="emergency">
+                    <div class="feature-icon emergency">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3>Emergency Response</h3>
+                    <p>Get immediate AI-powered guidance for medical emergencies and critical situations.</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-clock"></i> 24/7 Available</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-section="medicine">
+                    <div class="feature-icon medicine">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>Medicine Analysis</h3>
+                    <p>Comprehensive information about medications, dosages, and potential interactions.</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-database"></i> 10k+ Medicines</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-section="remedies">
+                    <div class="feature-icon remedies">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Natural Remedies</h3>
+                    <p>Discover holistic and natural solutions for common health concerns and wellness.</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-seedling"></i> Natural Solutions</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-section="health-tips">
+                    <div class="feature-icon health">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3>Personalized Tips</h3>
+                    <p>AI-generated health tips tailored to your lifestyle and wellness goals.</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-user"></i> Personalized</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-section="diet">
+                    <div class="feature-icon diet">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Nutrition Planning</h3>
+                    <p>Custom diet plans and nutritional guidance for optimal health and wellness.</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-apple-alt"></i> Nutrition Focus</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-section="news">
+                    <div class="feature-icon news">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Health News</h3>
+                    <p>Stay updated with the latest developments in healthcare and medical research.</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-clock"></i> Real-time Updates</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section id="emergency" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-ambulance"></i> Emergency Response</h2>
+                <p>Describe your emergency situation for immediate AI-powered guidance</p>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="emergency-form">
+                    <div class="input-group">
+                        <input type="text" id="emergency-input" placeholder="Describe the emergency (e.g., chest pain, severe bleeding)" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            Get Help
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="emergency-results" class="results-container"></div>
+        </section>
+
+        <!-- Medicine Section -->
+        <section id="medicine" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-pills"></i> Medicine Information</h2>
+                <p>Get detailed information about medications and their usage</p>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="medicine-form">
+                    <div class="input-group">
+                        <input type="text" id="medicine-input" placeholder="Enter medicine name (e.g., Paracetamol, Ibuprofen)" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            Analyze
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="medicine-results" class="results-container"></div>
+        </section>
+
+        <!-- Natural Remedies Section -->
+        <section id="remedies" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-leaf"></i> Natural Remedies</h2>
+                <p>Discover natural and holistic solutions for your health concerns</p>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="remedies-form">
+                    <div class="input-group">
+                        <input type="text" id="remedies-input" placeholder="Describe symptoms (e.g., headache, sore throat)" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            Find Remedies
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="remedies-results" class="results-container"></div>
+        </section>
+
+        <!-- Health Tips Section -->
+        <section id="health-tips" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-heart-pulse"></i> Personalized Health Tips</h2>
+                <p>AI-generated wellness advice tailored for your lifestyle</p>
+            </div>
+            <div class="tips-controls">
+                <button class="btn btn-primary" id="generate-tips">
+                    <i class="fas fa-magic"></i>
+                    Generate Tips
+                </button>
+                <button class="btn btn-secondary" id="download-tips" disabled>
+                    <i class="fas fa-download"></i>
+                    Download PDF
+                </button>
+            </div>
+            <div id="health-tips-results" class="tips-container"></div>
+        </section>
+
+        <!-- Diet Section -->
+        <section id="diet" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-utensils"></i> Nutrition & Diet Planning</h2>
+                <p>Get personalized nutrition advice and meal planning guidance</p>
+            </div>
+            <div class="search-container">
+                <form class="search-form" id="diet-form">
+                    <div class="input-group">
+                        <input type="text" id="diet-input" placeholder="Enter diet query (e.g., weight loss, diabetic diet)" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                            Get Plan
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="diet-results" class="results-container"></div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-newspaper"></i> Latest Health News</h2>
+                <p>Stay informed with the latest healthcare developments and research</p>
+            </div>
+            <div class="news-filters">
+                <button class="filter-btn active" data-filter="all">All News</button>
+                <button class="filter-btn" data-filter="research">Research</button>
+                <button class="filter-btn" data-filter="technology">Technology</button>
+                <button class="filter-btn" data-filter="wellness">Wellness</button>
+            </div>
+            <div id="news-results" class="news-grid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-disclaimer">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p><strong>Medical Disclaimer:</strong> MediBot provides information for educational purposes only. Always consult qualified healthcare professionals for medical advice, diagnosis, or treatment.</p>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 MediBot AI Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-robot"></i>
+            <p>MediBot is thinking...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
